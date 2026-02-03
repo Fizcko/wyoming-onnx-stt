@@ -58,6 +58,7 @@ Environment variables only. No config files.
 | `STT_PNC` | `true` | Punctuation and capitalization |
 | `STT_ZEROCONF` | `wyoming-onnx-stt` | Zeroconf service name (empty to disable) |
 | `STT_LOG_LEVEL` | `INFO` | Log level |
+| `STT_DISPLAY_TRANSCRIPTION` | `false` | Display transcription text in logs when successful |
 | `STT_DATA_DIR` | `/data` | Data directory for model cache |
 
 Or use CLI arguments (`--model`, `--languages`, `--quantization`, etc.).
@@ -126,6 +127,23 @@ Enable warmup to run a dummy transcription at startup. This loads the model into
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `STT_WARMUP` | `false` | Warm up model at startup |
+
+### Display Transcription
+
+Enable transcription display to log the transcribed text when transcription is successful. Useful for debugging and monitoring.
+
+```bash
+# With environment variable
+docker run ... -e STT_DISPLAY_TRANSCRIPTION=true ...
+
+# With CLI argument
+python -m wyoming_onnx_stt --display-transcription
+```
+
+When enabled, successful transcriptions will show an additional log entry:
+```
+INFO Transcription text: [transcribed text appears here]
+```
 
 ## Data
 

@@ -67,6 +67,12 @@ Environment variables:
         choices=["DEBUG", "INFO", "WARNING", "ERROR"],
         help="Log verbosity (default: %(default)s)",
     )
+    server.add_argument(
+        "--display-transcription",
+        action=argparse.BooleanOptionalAction,
+        default=defaults.display_transcription,
+        help="Display transcription text in logs when successful (default: %(default)s)",
+    )
     server.add_argument("--version", action="version", version=__version__)
 
     lang = parser.add_argument_group("Language", "Configure supported languages for Home Assistant")
@@ -182,6 +188,7 @@ async def main() -> None:
     _LOGGER.info("Model: %s", args.model)
     _LOGGER.info("Languages: %s (default: %s)", ",".join(languages), args.default_language)
     _LOGGER.info("Device: %s, quantization: %s", args.device, args.quantization or "none")
+    _LOGGER.info("Display transcription: %s", args.display_transcription)
 
     wyoming_info = Info(
         asr=[
@@ -255,6 +262,7 @@ async def main() -> None:
             args.default_language,
             model,
             model_lock,
+            args.display_transcription,
         )
     )
 

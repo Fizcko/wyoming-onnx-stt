@@ -110,6 +110,7 @@ class OnnxEventHandler(AsyncEventHandler):
         default_language: str,
         model: OnnxModel,
         model_lock: asyncio.Lock,
+        display_transcription: bool,
         reader: asyncio.StreamReader,
         writer: asyncio.StreamWriter,
     ) -> None:
@@ -119,6 +120,7 @@ class OnnxEventHandler(AsyncEventHandler):
         self.model = model
         self.model_lock = model_lock
         self._default_language = default_language
+        self._display_transcription = display_transcription
         self._language: str | None = None
         self._audio_buffer: bytes = b""
         self._audio_converter = AudioChunkConverter(
@@ -188,6 +190,10 @@ class OnnxEventHandler(AsyncEventHandler):
                 elapsed,
                 rtf,
             )
+
+            if self._display_transcription:
+                _LOGGER.info("Transcribed text: %s", text)
+            
         except Exception as err:
             _LOGGER.exception("Transcription failed")
             await self.write_event(Error(text=str(err), code=err.__class__.__name__).event())

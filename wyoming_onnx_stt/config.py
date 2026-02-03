@@ -39,3 +39,5 @@ class Settings(BaseSettings):
     trt_fp16: bool = Field(default=True, description="Enable TensorRT FP16 mode")
 
     warmup: bool = Field(default=False, description="Warm up model at startup")
+
+    display_transcription: bool = Field(default=False, description="Display transcription text in logs when successful")
